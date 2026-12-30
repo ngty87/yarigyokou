@@ -42,9 +42,7 @@
         font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
         -webkit-text-size-adjust: 100%;
       }
-      .wrap { max-width: 760px; margin: 0 auto; padding: 10px 12px 16px; }
-      h1 { font-size: 1.05rem; margin: 2px 0 8px; letter-spacing: .02em; }
-      h1 small { color: var(--muted); font-weight: normal; font-size: .78rem; margin-left: .5em; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 6px 12px 16px; }
 
       .layout { display: flex; flex-direction: column; gap: 12px; align-items: center; }
       .stage { width: 100%; max-width: 640px; min-width: 0; }
@@ -133,8 +131,6 @@
   </head>
   <body>
     <div class="wrap">
-      <h1>銛漁港<small>銛で獲って、加工して、売る。小さな漁港の経営ゲーム</small></h1>
-
       <div class="layout">
         <div class="stage">
           <canvas id="game" width="720" height="1120" aria-label="銛漁港のゲーム画面"></canvas>
@@ -181,16 +177,16 @@
             </div>
           </div>
           <p class="howto">
-            <b>遊び方：</b>PC・スマホ共通の<b>縦長レイアウト</b>です（最上段が所持金ゲージ、その下に海と投擲エリア、中央に加工ライン、右側に購入パッドの縦列、下に販売所。PCでは右下にジョイスティック、スマホでは表示されません）。移動は端末で分かれます。<b>スマホ（タッチ）はディアブロ風</b>：<b>画面を長押し（タッチし続ける）と、指の位置の方向へ進み続け、指を離すと止まります</b>。<b>ダブルタップすると、その地点へ自動で最短に進み、到着したら止まります</b>（移動中は目的地に<b>オレンジのマーカー</b>が出ます。途中で画面を長押ししたりキーを押すと自動移動は解除されます）。<b>PCではスティック（円形パッド）をドラッグ</b>（中心付近に遊び＝デッドゾーンがあり、少し倒しただけでは動きません）。<b>WASD／矢印キー</b>は全端末で使えます。移動には<b>加速・減速の滑らかさ（慣性）</b>が付いているので、離しても滑って止まります。自キャラは<b>足元のオレンジのリング</b>と<b>頭上のマーカー</b>で常時目立つようになっています。自キャラは<b>投擲エリアより上（海側）には行けません</b>。一番上まで行けば必ず投擲エリアの中にいるので、そのまま確実に投擲できます。
-            海辺の<b>投擲エリア（点線の帯）</b>に入ると銛が自動発射され、<b>1発で1匹</b>だけ獲れます（貫通なし）。銛は<b>投擲者から最も近い魚</b>を捕ります（自キャラ・ロボット共通）。
+            <b>遊び方：</b>PC・スマホ共通の<b>縦長レイアウト</b>です（最上段が経過時間、その下に海と投擲エリア、中央に加工ライン、右側に購入パッドの縦列、下に販売所。PCでは左下にジョイスティック、スマホでは表示されません）。移動は端末で分かれます。<b>スマホ（タッチ）はディアブロ風</b>：<b>画面を長押し（タッチし続ける）と、指の位置の方向へ進み続け、指を離すと止まります</b>。<b>ダブルタップすると、その地点へ自動で最短に進み、到着したら止まります</b>（移動中は目的地に<b>オレンジのマーカー</b>が出ます。途中で画面を長押ししたりキーを押すと自動移動は解除されます）。<b>PCではスティック（円形パッド）をドラッグ</b>（中心付近に遊び＝デッドゾーンがあり、少し倒しただけでは動きません）。<b>WASD／矢印キー</b>は全端末で使えます。移動には<b>加速・減速の滑らかさ（慣性）</b>が付いているので、離しても滑って止まります。自キャラは<b>足元のオレンジのリング</b>と<b>頭上のマーカー</b>で常時目立つようになっています。自キャラは<b>投擲エリアより上（海側）には行けません</b>。一番上まで行けば必ず投擲エリアの中にいるので、そのまま確実に投擲できます。
+            海辺の<b>投擲エリア（点線の帯・全面が砂浜）</b>に入ると銛が自動発射され、<b>1発で1匹</b>だけ獲れます（貫通なし）。銛は<b>投擲者から最も近い魚</b>を捕ります（自キャラ・ロボット共通）。
             <b>自キャラが持てる魚は10匹まで</b>です（種類問わず匹数で数えます）。10匹持っている間はバッジが赤くなって<b>「満タン!」と表示</b>され、それ以上は捕れません。ただし<b>自キャラが運べる加工品は20個固定</b>です（20個持っている間はそれ以上拾えません）。魚と商品は同時には持てません。
-            魚は最初から小・中・大・特大の全サイズが回遊して見えています。画面上の割合は常に <b>小：中：大：特大 ＝ 5：3：2.5：0.5</b> を基本比率として保たれ、<b>銛パワーが上がるほど大・特大の比率が高く</b>なります（Lv5では約 2.8：2.4：3.8：2.0）。<b>銛パワーは全5レベル</b>：Lv0は小のみ、<b>Lv1で中、Lv2で大、Lv3で特大が解放</b>され、<b>Lv4・Lv5は特大の出現率アップ</b>です（解放、特に大・特大の価格は高めに設定してあります）。今の銛パワーで捕れるのは解放済みのサイズまでで、パワー不足の魚（頭上に「要パワーLv○」と表示）は当たっても「パワー不足」と表示されて捕れず、そのまま残ります。魚の価値は<b>小＝1匹分・中＝小3匹分・大＝小10匹分・特大＝小20匹分</b>で、加工機はどの魚からも<b>同じ切り身を1個ずつ</b>順番に出します（大物ほど個数が多い代わりに、<b>切り身1個あたりの加工は速く</b>なります：基準は小1.0秒・中0.6秒・大0.3秒・特大0.15秒）。また<b>加工機に自キャラが重なっている間、その加工機の加工速度は1.5倍</b>になります。<b>発射間隔</b>はLv10まで上げられ、効果は発射間隔の短縮だけです。
+            魚は最初から小・中・大・特大の全サイズが回遊して見えています。画面上の割合は常に <b>小：中：大：特大 ＝ 5：3：2.5：0.5</b> を基本比率として保たれ、<b>銛パワーが上がるほど大・特大の比率が高く</b>なります（Lv5では約 2.8：2.4：3.8：2.0）。<b>銛パワーは全5レベル</b>：Lv0は小のみ、<b>Lv1で中、Lv2で大、Lv3で特大が解放</b>され、<b>Lv4・Lv5は特大の出現率アップ</b>です（解放、特に大・特大の価格は高めに設定してあります）。今の銛パワーで捕れるのは解放済みのサイズまでで、パワー不足の魚は当たっても「パワー不足」と表示されて捕れず、そのまま残ります。魚の価値は<b>小＝1匹分・中＝小3匹分・大＝小10匹分・特大＝小20匹分</b>で、加工機はどの魚からも<b>同じ切り身を1個ずつ</b>順番に出します（大物ほど個数が多い代わりに、<b>切り身1個あたりの加工は速く</b>なります：基準は小1.0秒・中0.6秒・大0.3秒・特大0.15秒）。また<b>加工機に自キャラが重なっている間、その加工機の加工速度は1.5倍</b>になります。<b>発射間隔</b>はLv10まで上げられ、効果は発射間隔の短縮だけです。
             <b>釣りロボット</b>は<b>最初は0台</b>で、<b>Lvが1上がるごとに1台増え、Lv10で10台</b>になります。1台が持てる魚は<b>5匹</b>から始まり、<b>Lvが1上がるごとに所持数と歩行速度が20%アップ</b>します（所持数は切り捨てで整数化）。歩行速度の基準は<b>自キャラの半分</b>です。最初から賢く、<b>捕れるサイズの中で最も近い魚</b>を狙い（パワー不足で捕れない魚は狙いません）、<b>空いている加工機へ分散</b>して搬入先を分け合う<b>連携動作</b>をします。満タンになったら搬入へ行く往復で動きます。
-            魚を持って加工機の上の<b>「搬入エリア」</b>に入ると持っている魚が投入されます。加工待ちの量は搬入エリアのさらに上の<b>「待ちタンク」</b>で分かります。加工後の切り身は加工機の下の<b>「搬出エリア」</b>に山積みになり、そこに入ると拾えますが、<b>自キャラが一度に運べる加工品は20個固定</b>です。<b>搬出エリアは小さめ</b>にしてあるので、魚を持って通りかかっただけでは拾いません（拾いたいときだけ、しっかり入りましょう）。加工ラインは<b>「搬入→加工機→搬出」の縦の流れのユニットが横に3つ</b>並んでいます。持っているものは自キャラの頭上にバッジと実物の山で表示されます。
-            納品は販売所の上の<b>「販売所 搬入エリア」</b>（緑の点線の横長の帯）に入ったときだけ。<b>販売所は1カ所だけ</b>で、<b>加工ラインのすぐ下</b>に寄せてあるので搬出AIの往復は短めです。お客は販売所の下に<b>3人まで並び</b>、先頭のお客は在庫の山を<b>まとめて全部買い上げます</b>。お客の<b>来店間隔は搬出AIのレベルと連動</b>していて、Lvが1上がるごとに<b>来店間隔が18%短く</b>なります（Lv10で約0.14倍）。あわせて<b>お客の歩く速さ・買い上げにかかる時間・列の補充</b>も搬出AIのLvが上がるほど速くなり、販売所前の回転が上がります。
+            魚を持って加工機の上の<b>「搬入エリア」</b>に入ると持っている魚が投入されます。搬入エリアは<b>最初から（加工機1台の時点から）横長で、加工機3台分の長さ</b>があり、入った場所に一番近い加工機へ投入されます。加工待ちの量は、搬入エリアの<b>下</b>・加工機の<b>上</b>にある<b>加工待ちゲージ</b>で分かります。加工後の切り身は加工機の下の<b>「搬出エリア」</b>に山積みになり、そこに入ると拾えますが、<b>自キャラが一度に運べる加工品は20個固定</b>です。<b>搬出エリアは1台あたり幅125・縦66</b>です。加工ラインは<b>「搬入→加工機→搬出」の縦の流れのユニットが横に3つ</b>並んでいます。持っているものは自キャラの頭上にバッジと実物の山で表示されます。
+            納品は販売所の上の<b>「販売所 搬入エリア」</b>（緑の点線の横長の帯。横幅は加工場の搬入エリアと同じ）に入ったときだけ。<b>販売所は1カ所だけ</b>で、<b>加工ラインのすぐ下</b>に寄せてあるので搬出AIの往復は短めです。お客は販売所の下に<b>3人まで並び</b>、先頭のお客は在庫の山を<b>まとめて全部買い上げます</b>。お客の<b>来店間隔は搬出AIのレベルと連動</b>していて、Lvが1上がるごとに<b>来店間隔が18%短く</b>なります（Lv10で約0.14倍）。あわせて<b>お客の歩く速さ・買い上げにかかる時間・列の補充</b>も搬出AIのLvが上がるほど速くなり、販売所前の回転が上がります。
             <b>搬出AIは最初は0台</b>です。Lv1で<b>1台</b>現れ（<b>10個運べる・速度は自キャラの半分</b>）、<b>Lvが1上がるごとに1台増え</b>（Lv10で10台）、同時に<b>全台の移動速度と持ち運び個数が25%ずつアップ</b>します（持ち運び個数は切り捨てで整数化）。搬出AIは<b>いちばん搬出待ちが多い加工機から優先</b>して取りに行き、<b>満タンでないときは別の加工機に寄り道して満タンまで拾ってから</b>販売所へ向かうので、少量のまま往復する無駄がありません。<b>加工機もLv10まで</b>：まず3台まで増設でき、3台の後は加工スピードが7段階上がります。スピード倍率は後半ほど急激に伸び（最終Lv7で<b>×100</b>）、さらに<b>速度Lv3から同時加工</b>が付いて1台で複数匹を並行して捌けるようになります（Lv3で同時×2、Lv5で同時×3、Lv7で同時×4）。加工能力はどの段階でも搬入量を大きく上回るよう設計してあるので、<b>加工が頭打ちになって捕獲側の強化が無駄になることはありません</b>。価格は収入の伸びに合わせて後半ほど大きく跳ね上がります。
-            <b>購入はプレイエリア内の購入パッド（正方形）</b>で行います（銛パワー・発射間隔・加工機・搬出AIは<b>画面右側の縦列</b>、釣りロボットは<b>投擲エリアの左端と右端</b>）。パッドの上に<b>2秒間立ち続ける</b>と、表示された価格分のGが所持金から引かれて獲得できます（所持金が足りない間は獲得できず、「あと○G」と表示されます）。パッドには現在のレベルも表示されます。
-            <b>所持金</b>は画面最上段の<b>ゲージ帯</b>で表示されます。同じ帯と右側の統計には<b>「1分当たりの稼ぎ」</b>（直近1分の確定値、1分ごとのタイミングでのみ更新）も表示されます。
+            <b>購入はプレイエリア内の購入パッド（正方形）</b>で行います（銛パワー・発射間隔・加工機・搬出AI・釣りロボットの5つ全てが<b>画面右側の縦列</b>に、同じ大きさで並んでいます）。パッドの上に<b>2秒間立ち続ける</b>と、表示された価格分のGが所持金から引かれて獲得できます（所持金が足りない間は獲得できず、「あと○G」と表示されます）。パッドには現在のレベルも表示され、パッド下部の<b>細いゲージ</b>が、所持金が次のレベルの価格にどれだけ近づいたかを示します（満ちて緑色になれば買える状態です）。
+            画面最上段には<b>経過時間（分：秒だけ）</b>が表示され、お金のゲージはありません。<b>所持金</b>は最上段の右端に小さく数字で表示されます。右側の統計には<b>「1分当たりの稼ぎ」</b>（直近1分の確定値、1分ごとのタイミングでのみ更新）も表示されます。
             <b>エンディング条件は「全部のレベルがMAX」＋「所持金100,000G」</b>です。両方そろった時点でエンディングになり、到達までの<b>経過時間</b>と<b>1分ごとの稼ぎの推移グラフ</b>が表示されます（エンディング後も「このまま続ける」で遊び続けられます）。
             プレイ中の<b>記録</b>（1秒ごとの状態・購入イベント・1分ごとの収入／漁獲／販売）は、ゲーム設定の下にある小さな<b>「記録・分析」</b>ボタンからいつでも見られます。レベル到達の時間経過、各工程が詰まっていた時間の割合、中だるみ区間と原因の候補が表示されます。
           </p>
@@ -239,38 +235,40 @@
     <script>
     'use strict';
     /* ================= レイアウト（PC・スマホ共通の縦長レイアウト 720×1120） =================
-       本人がペイントで設計した配置に統一する（横長レイアウトは廃止）。上から：
-         所持金ゲージ帯（全幅） → 海（全幅） → 投擲エリア（全幅の帯。左端と右端に釣りロボットの
-         購入パッド、ロボットは帯の中に横一列） → 加工ライン3列（「搬入→加工機→搬出」の縦流れを
-         横に3つ）と、その右に購入パッドの縦列（銛パワー／発射間隔／加工機／搬出AI） →
+       全パーツを従来比1.25倍に拡大し、間隔を詰めて 720×1120 に収めた配置。上から：
+         経過時間帯（全幅。お金のゲージは無し） → 海（全幅） → 投擲エリア（全幅の帯・全面が砂浜。ロボットは帯の中に横一列） →
+         加工ライン3列（「搬入→加工機→搬出」の縦流れを横に3つ）と、その右に購入パッドの縦列
+         （銛パワー／発射間隔／加工機／搬出AI／釣りロボットの5つ・全て同じ大きさ） →
          搬出AIの待機列 → 販売所 搬入エリア（横長） → 販売所 → お客（販売所の下に3人）。
-         ジョイスティックは右下に大きく置く。自キャラの初期位置は購入パッド縦列の左上付近。
+         ジョイスティックは左下に大きく置く（右列は購入パッドが下まで並ぶため）。
+         自キャラの初期位置は購入パッド縦列の左上付近。
        加工ユニットの縦の積み重ね（加工機中心 M からの相対位置）：
-         待ちタンクのラベル M-126／バー M-122〜M-108、搬入エリア M-100〜M-56、本体 M-35〜M+35、
-         搬出エリア M+43〜M+83、搬出個数 M+97。販売所は本体中心 S に対して搬入エリア S-92〜S-48、本体 S-35〜S+35、
-         お客は本体の下（S+80）に横一列。 */
+         搬入エリアは3台で共有する横長1枚（M-140〜M-85、幅は加工機3台分。加工機1台の時点からこの幅）、
+         加工待ちゲージはその下・加工機の上（バー M-70〜M-53。文字ラベルは置かない）、本体 M-44〜M+44、
+         搬出エリア M+54〜M+120（125×66）、搬出個数 M+138。販売所は本体中心 S に対して搬入エリア S-105〜S-50
+         （横幅は加工場の搬入エリアと同じ474）、本体 S-44〜S+44、お客は本体の下（S+100）に横一列。 */
     var LAYOUT = {
-      W: 720, H: 1120, SEA_TOP: 48, SEA_H: 220,
-      ZONE: { x1: 12, x2: 708, y1: 226, y2: 292 },
-      PROC_SLOTS: [ {x: 130, y: 520}, {x: 310, y: 520}, {x: 490, y: 520} ],
-      SHOP_SLOTS: [ {x: 290, y: 782} ],
-      PLAY_H: 1120, GAUGE_Y: 0, GAUGE_H: 44,
+      W: 720, H: 1120, SEA_TOP: 55, SEA_H: 235,
+      ZONE: { x1: 12, x2: 708, y1: 240, y2: 315 },
+      PROC_SLOTS: [ {x: 120, y: 505}, {x: 295, y: 505}, {x: 470, y: 505} ],
+      SHOP_SLOTS: [ {x: 290, y: 800} ],
+      PLAY_H: 1120, GAUGE_Y: 0, GAUGE_H: 50,
       BUY_SPOTS: {
-        power:  { x: 616, y: 330 },
-        rate:   { x: 616, y: 434 },
-        robot:  [ { x: 14, y: 223, s: 72 }, { x: 634, y: 223, s: 72 } ],
-        proc:   { x: 616, y: 538 },
-        export: { x: 616, y: 642 }
+        power:  { x: 596, y: 330 },
+        rate:   { x: 596, y: 448 },
+        proc:   { x: 596, y: 566 },
+        export: { x: 596, y: 684 },
+        robot:  { x: 596, y: 802 }
       },
-      JOY: { x: 584, y: 924 },
-      ROBOT: { x0: 130, dx: 52, y: 259 },
-      EXP_HOME: { x0: 90, dx: 44, y: 672 },
-      PLAYER_START: { x: 556, y: 336 }
+      JOY: { x: 135, y: 990 },
+      ROBOT: { x0: 95, dx: 61, y: 278 },
+      EXP_HOME: { x0: 80, dx: 52, y: 655 },
+      PLAYER_START: { x: 530, y: 385 }
     };
     var W = LAYOUT.W, H = LAYOUT.H, SEA_TOP = LAYOUT.SEA_TOP, SEA_H = LAYOUT.SEA_H, ZONE = LAYOUT.ZONE;
     var PROC_SLOTS = LAYOUT.PROC_SLOTS, SHOP_SLOTS = LAYOUT.SHOP_SLOTS, PLAY_H = LAYOUT.PLAY_H;
     var GAUGE_Y = LAYOUT.GAUGE_Y, GAUGE_H = LAYOUT.GAUGE_H, BUY_SPOTS = LAYOUT.BUY_SPOTS;
-    var BUY_SIZE = 88; // 購入パッドは正方形（標準88×88。投擲エリア両端のロボット用は72×72）
+    var BUY_SIZE = 110; // 購入パッドは正方形（全パッド共通で110×110＝従来88の1.25倍。釣りロボットも右列に同サイズで並ぶ）
     var ROBOT_GEO = LAYOUT.ROBOT, EXP_HOME = LAYOUT.EXP_HOME, PLAYER_START = LAYOUT.PLAYER_START;
     // 魚の価値は「小何匹分」：小=1、中=小3匹分、大=小10匹分、特大=小20匹分。
     // cuts はその匹数分の個数。加工品はサイズによらず全て同じ切り身で、加工機が1個ずつ出す。
@@ -278,10 +276,10 @@
     //   小1.0・中0.6・大0.3・特大0.15。これで最大レベル時の加工能力は加重平均で大きく伸び、
     //   漁獲の伸びを上回るため、最終盤でも加工機がボトルネックになりにくい。
     var SIZES = [
-      { name: '小',   r: 12, cuts: 1,  time: 1.0,  color: '#7ec8e3' },
-      { name: '中',   r: 17, cuts: 3,  time: 0.6,  color: '#3f8fd2' },
-      { name: '大',   r: 24, cuts: 10, time: 0.3,  color: '#274b9f' },
-      { name: '特大', r: 33, cuts: 20, time: 0.15, color: '#7b3fa0' }
+      { name: '小',   r: 15, cuts: 1,  time: 1.0,  color: '#7ec8e3' },
+      { name: '中',   r: 21, cuts: 3,  time: 0.6,  color: '#3f8fd2' },
+      { name: '大',   r: 30, cuts: 10, time: 0.3,  color: '#274b9f' },
+      { name: '特大', r: 41, cuts: 20, time: 0.15, color: '#7b3fa0' }
     ];
     // 価格設計は「前半は軽く、後半は収入の加速に合わせて大きく跳ね上がる」形：
     // 発射間隔・加工機・ロボット・搬出AIは Lv10 まであり、後半（Lv7以降）の価格は収入の加速に合わせて大きく引き上げてある（総額は旧804,510G→1,387,810G）。
@@ -324,19 +322,20 @@
     var PAD_HOLD_TIME = 2.0; // 購入スポット獲得に必要な滞在時間（秒）。価格はスポットごとにGを実際に支払う
     var GOAL_MONEY = 100000; // エンディング条件：全部のレベルがMAXで、かつ所持金がこの額に届いたらエンディング
     // 加工ユニットは「搬入（上）→加工機（中央）→搬出（下）」の縦の流れ。ユニットを横に3つ並べる
-    function procInRect(m)  { return { x: m.x - 50, y: m.y - 100, w: 100, h: 44 }; }
-    // 搬出エリアは意図的に小さめ：魚を持って通りかかっただけで加工品を拾ってしまい、
-    // 商品所持中は釣りができなくなる事故を防ぐ。拾いたいときだけ、しっかり入り込む必要がある
-    function procOutRect(m) { return { x: m.x - 32,  y: m.y + 43, w: 64, h: 40 }; }
-    // 販売所の搬入エリア：建物の上に置く横長の帯。プレイヤーも搬出AIも、ここに入って初めて納品できる
-    function shopInRect(sh) { return { x: sh.x - 95, y: sh.y - 92, w: 190, h: 44 }; }
+    // 搬入エリアは3台で共有する横長1枚：加工機1台の時点から、加工機3台分（左端スロットの左端〜右端スロットの右端）の幅にする
+    function procInRect(m)  { return { x: PROC_SLOTS[0].x - 62, y: PROC_SLOTS[0].y - 140, w: (PROC_SLOTS[2].x + 62) - (PROC_SLOTS[0].x - 62), h: 55 }; }
+    // 搬出エリアは 125×66（縦を従来の55から20%増し）
+    function procOutRect(m) { return { x: m.x - 62,  y: m.y + 54, w: 125, h: 66 }; }
+    // 販売所の搬入エリア：建物の上に置く横長の帯。横幅は加工場の搬入エリア（加工機3台分）と同じにする。
+    // プレイヤーも搬出AIも、ここに入って初めて納品できる
+    function shopInRect(sh) { var wIn = (PROC_SLOTS[2].x + 62) - (PROC_SLOTS[0].x - 62); return { x: sh.x - wIn / 2, y: sh.y - 105, w: wIn, h: 55 }; }
     function inRect(x, y, r) { return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
 
     /* 調整パラメータ（パネルで変更） */
     var P = {
       price: 10, custInterval: 1.3, procMult: 1.0,
       spawnInterval: 0.45, maxFish: 26,
-      playerSpeed: 215, costMult: 1.0
+      playerSpeed: 269, costMult: 1.0
     };
 
     /* ================= 状態 ================= */
@@ -370,7 +369,7 @@
       // 最初から各販売所の前に3人並べておく
       for (var si2 = 0; si2 < S.shops.length; si2++)
         for (var k2 = 0; k2 < 3; k2++)
-          S.shops[si2].customers.push({ x: S.shops[si2].x - 34 + k2 * 34, y: S.shops[si2].y + 80, buyT: 0, leaving: false });
+          S.shops[si2].customers.push({ x: S.shops[si2].x - 43 + k2 * 43, y: S.shops[si2].y + 100, buyT: 0, leaving: false });
     }
 
     function powerLv()  { return UPG.power.values[S.lv.power]; }
@@ -418,7 +417,7 @@
     function procStage() { return S.procCount + S.procSpeedLv; } // 全10段階：1〜3＝台数、4〜10＝スピード
     function procTime(si) { return SIZES[si].time * P.procMult / (S.procCount * procSpeedFactor()); }
     // 自キャラが加工機に重なっている間、その加工機の加工速度は1.5倍になる
-    function procBoost(m) { return Math.abs(S.player.x - m.x) <= 58 && Math.abs(S.player.y - m.y) <= 44; }
+    function procBoost(m) { return Math.abs(S.player.x - m.x) <= 72 && Math.abs(S.player.y - m.y) <= 55; }
     function fmtNum(v) { return String(parseFloat(v.toFixed(2))); }
     function fmtTime(sec) {
       sec = Math.max(0, Math.floor(sec));
@@ -426,6 +425,11 @@
       var mm = h > 0 ? ('0' + m).slice(-2) : String(m);
       var ss = ('0' + s).slice(-2);
       return (h > 0 ? h + ':' : '') + mm + ':' + ss;
+    }
+    // 経過時間の表示専用：分と秒だけ（1時間を超えても「分：秒」のまま、分は総分数で数える）
+    function fmtMinSec(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
     }
     function maxSizeIdx() { return Math.min(powerLv(), 3); } // パワーLv0→小のみ、Lv1→中、Lv2→大、Lv3以上→特大まで
     // 加工待ちの量を「小換算（＝出てくる切り身の個数）」で数える。キュー＋加工中の残り個数
@@ -531,7 +535,7 @@
       }
       S.rings.push({ x: x, y: y, t: 0.32, max: 0.32 });
     }
-    // お金を稼いだときの派手な演出：金貨バースト＋大きな「+○○ G!」ポップ＋所持金ゲージのフラッシュ＋コイン音
+    // お金を稼いだときの派手な演出：金貨バースト＋大きな「+○○ G!」ポップ＋最上段の帯のフラッシュ＋コイン音
     function coinBurst(x, y, gain) {
       var n = 34 + Math.min(30, Math.floor(gain / 50));
       var golds = ['#ffd94d', '#ffe98a', '#f0b429', '#fff3b0', '#ffb703'];
@@ -725,8 +729,8 @@
         // 連携：最初に割り当てた搬入先を保持し、他台と重ならないようにする
         if (!r.targetProc || S.procs.indexOf(r.targetProc) < 0) r.targetProc = chooseProcForRobot(r);
         var m = r.targetProc ? r.targetProc : nearestProc(r.x, r.y);
-        var inR = procInRect(m);
-        var tx = inR.x + inR.w / 2, ty = inR.y + inR.h / 2;
+        var inR = procInRect(m); // 搬入エリアは3台共有の横長。目指す点は担当加工機の真上にする
+        var tx = m.x, ty = inR.y + inR.h / 2;
         if (moveToward(r, tx, ty, rSpeed, dt) || inRect(r.x, r.y, inR)) {
           // 持っている魚を全てそのまま投入する（匹数管理なので切り分けは不要）
           var nIn = r.fish.length;
@@ -807,7 +811,7 @@
             (sh.customers.length === best.customers.length && sh.stock > best.stock)) best = sh;
       }
       if (!best) return;
-      best.customers.push({ x: -10, y: best.y + 80, buyT: 0, leaving: false }); // 販売所の下の列へ、左から歩いてくる
+      best.customers.push({ x: -12, y: best.y + 100, buyT: 0, leaving: false }); // 販売所の下の列へ、左から歩いてくる
     }
     function updateCustomers(dt) {
       for (var i = 0; i < S.shops.length; i++) {
@@ -822,7 +826,7 @@
             continue;
           }
           // 店の下に横一列で3人まで並ぶ（先頭が左端）。歩行速度も搬出AI Lvで速くなる
-          var tx = sh.x - 34 + j * 34, ty = sh.y + 80;
+          var tx = sh.x - 43 + j * 43, ty = sh.y + 100;
           moveToward(c, tx, ty, 150 * custSpeedFactor(), dt);
           if (j === 0 && Math.abs(c.x - tx) < 6 && Math.abs(c.y - ty) < 6) {
             if (sh.stock > 0) {
@@ -931,14 +935,14 @@
       S.recBuys.push({ t: S.time, id: p.id, label: p.label, cost: p.cost || 0, lvText: lvText });
       addFloater(S.player.x, S.player.y - 34, p.label + ' 購入!', '#b3541e');
     }
-    // 購入パッド（プレイエリア内・正方形）：右側の縦列に 銛パワー／発射間隔／加工機／搬出AI を並べ、
-    // 釣りロボットは投擲エリアの左端と右端に置く。座標はレイアウト表 LAYOUT の BUY_SPOTS
+    // 購入パッド（プレイエリア内・正方形）：右側の縦列に 銛パワー／発射間隔／加工機／搬出AI／
+    // 釣りロボットの5つを同じ大きさで並べる。座標はレイアウト表 LAYOUT の BUY_SPOTS
     var BUY_SHORT = { power: '銛パワー', rate: '発射間隔', robot: '釣りロボット', proc: '加工機', export: '搬出AI' };
     function buySpots() {
       var list = pads(), out = [], i, j, k;
       for (i = 0; i < list.length; i++) {
         var sp = BUY_SPOTS[list[i].id];
-        var arr = (sp && sp.length) ? sp : [sp]; // 釣りロボットだけ2カ所（投擲エリアの両端）ある
+        var arr = (sp && sp.length) ? sp : [sp]; // 全パッドとも右列に1カ所ずつ
         for (j = 0; j < arr.length; j++) {
           var q = {};
           for (k in list[i]) q[k] = list[i][k];
@@ -968,10 +972,10 @@
 
     /* ================= 更新 ================= */
     var keysDown = {};
-    // バーチャルジョイスティック（プレイエリア内・右下・常時表示）：円形パッド＋スティック。
-    // 大きめサイズ（半径100・スティック半径44）。中心位置はレイアウト表 LAYOUT の JOY
-    // （販売所・お客・購入パッドのどれにも掛からない右下の開けた場所。スマホでは表示せず、ディアブロ風タッチ移動になる）
-    var JOY = { x: LAYOUT.JOY.x, y: LAYOUT.JOY.y, r: 100, travel: 68, knobR: 44 };
+    // バーチャルジョイスティック（プレイエリア内・左下・常時表示）：円形パッド＋スティック。
+    // 大きめサイズ（半径125・スティック半径55＝従来の1.25倍）。中心位置はレイアウト表 LAYOUT の JOY
+    // （購入パッドの右列が下まで伸びたため、左下の開けた場所へ移した。スマホでは表示せず、ディアブロ風タッチ移動になる）
+    var JOY = { x: LAYOUT.JOY.x, y: LAYOUT.JOY.y, r: 125, travel: 85, knobR: 55 };
     var joy = { active: false, id: null, dx: 0, dy: 0, kx: 0, ky: 0 };
     // スマホ（タッチ主体の端末）かどうか。スマホではバーチャルジョイスティックを廃止し、
     // ディアブロ風のタッチ移動に置き換える。PC（マウス主体）では従来のスティックを残す
@@ -1051,11 +1055,11 @@
       pl.vy = pl.vy < wantY ? Math.min(wantY, pl.vy + accel * dt) : Math.max(wantY, pl.vy - accel * dt);
       pl.x += pl.vx * dt;
       pl.y += pl.vy * dt;
-      pl.x = Math.max(18, Math.min(W - 18, pl.x));
-      if (pl.x <= 18 || pl.x >= W - 18) pl.vx = 0;
+      pl.x = Math.max(24, Math.min(W - 24, pl.x));
+      if (pl.x <= 24 || pl.x >= W - 24) pl.vx = 0;
       // 投擲エリアより上（海側）には行けない：移動範囲の上限を投擲エリアの上端に合わせる。
       // 一番上まで行けば必ず投擲エリアの中にいるので、確実に投擲できる。
-      // 下限はプレイエリアの下端（所持金ゲージ帯・パッド帯には入らない）
+      // 下限はプレイエリアの下端（最上段の経過時間帯・パッド帯には入らない）
       pl.y = Math.max(ZONE.y1, Math.min(PLAY_H - 6, pl.y));
       if (pl.y <= ZONE.y1 || pl.y >= PLAY_H - 6) pl.vy = 0;
 
@@ -1102,17 +1106,19 @@
         }
       }
 
-      // 加工機まわり：搬入エリアで投入（瞬時に0）→加工→搬出エリアに山積み→搬出エリアで受け取り
+      // 搬入エリア（横長・加工機3台分で共有）：持っている魚を全て、一番近い加工機へそのまま投入し、
+      // 所持は瞬間的に0になる（匹数管理なので切り分けは不要）
+      if (pl.fish.length > 0 && inRect(pl.x, pl.y, procInRect(S.procs[0]))) {
+        var dm = nearestProc(pl.x, pl.y);
+        var nInP = pl.fish.length;
+        for (var pj = 0; pj < pl.fish.length; pj++) dm.queue.push(pl.fish[pj]);
+        pl.fish = []; pl.load = 0;
+        addFloater(pl.x, pl.y - 30, '搬入! ×' + nInP + '匹 → 0', '#1c6e1c');
+      }
+      // 加工機まわり：加工→搬出エリアに山積み→搬出エリアで受け取り
       for (i = 0; i < S.procs.length; i++) {
         var m = S.procs[i];
-        var inR = procInRect(m), outR = procOutRect(m);
-        // 搬入エリア：持っている魚を全てそのまま投入し、所持は瞬間的に0になる（匹数管理なので切り分けは不要）
-        if (pl.fish.length > 0 && inRect(pl.x, pl.y, inR)) {
-          var nInP = pl.fish.length;
-          for (var pj = 0; pj < pl.fish.length; pj++) m.queue.push(pl.fish[pj]);
-          pl.fish = []; pl.load = 0;
-          addFloater(pl.x, pl.y - 30, '搬入! ×' + nInP + '匹 → 0', '#1c6e1c');
-        }
+        var outR = procOutRect(m);
         // 搬出エリア：商品はここに山積み。魚を持っていないときだけ拾える（同時所持禁止）
         // 自キャラの加工品搬出力は20固定：20個持っていたらそれ以上は拾えない（残りは山に残る）
         if (pl.fish.length === 0 && m.out > 0 && inRect(pl.x, pl.y, outR)) {
@@ -1213,45 +1219,29 @@
       ctx.arcTo(x, y, x + w, y, r);
       ctx.closePath();
     }
-    // 所持金ゲージ：〜1,000Gは 0〜1,000、以降は所持金の桁に合わせて左端・右端が10倍ずつ上がる
-    function drawMoneyGauge() {
-      var m = S.money, lo, hi;
-      if (m <= 1000) { lo = 0; hi = 1000; }
-      else { var d = Math.floor(Math.log10(m)); lo = Math.pow(10, d); hi = lo * 10; }
-      var frac = Math.max(0, Math.min(1, (m - lo) / (hi - lo)));
+    // 最上段の帯：お金のゲージは置かず、経過時間を「分：秒」だけで大きく表示する。
+    // 所持金は購入判断に要るため、右端に小さく数字だけ残す
+    function drawTopBar() {
       ctx.fillStyle = '#22303a'; ctx.fillRect(0, GAUGE_Y, W, GAUGE_H);
-      // 稼いだ直後はゲージ帯全体が金色にフラッシュする
+      // 稼いだ直後は帯全体が金色にフラッシュする（コイン演出の名残）
       if (S.moneyFlash > 0) {
         ctx.fillStyle = 'rgba(255,217,77,' + (0.38 * S.moneyFlash).toFixed(3) + ')';
         ctx.fillRect(0, GAUGE_Y, W, GAUGE_H);
         ctx.strokeStyle = 'rgba(255,217,77,' + (0.9 * S.moneyFlash).toFixed(3) + ')'; ctx.lineWidth = 3;
         ctx.strokeRect(1.5, GAUGE_Y + 1.5, W - 3, GAUGE_H - 3);
       }
-      ctx.fillStyle = '#ffd94d'; ctx.textAlign = 'left';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('所持金', 12, GAUGE_Y + 16);
-      ctx.font = 'bold 19px sans-serif';
-      ctx.fillText(m.toLocaleString() + ' G', 12, GAUGE_Y + 38);
-      // 1分当たりの稼ぎ（直近1分の確定値。60秒ごとの区切りでのみ値が変わる）— 所持金とゲージの間に独立表示
-      ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif';
-      ctx.fillText('1分当たりの稼ぎ', 148, GAUGE_Y + 16);
-      ctx.font = 'bold 15px sans-serif'; ctx.fillStyle = '#7be495';
-      var perMinLabel = S.hasMinuteData ? S.minuteIncomeLast.toLocaleString() + ' G / 分' : '集計中';
-      ctx.fillText(perMinLabel, 148, GAUGE_Y + 36);
-      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '9px sans-serif';
-      ctx.fillText('1分ごとに更新', 248, GAUGE_Y + 36);
-      var bx = 382, bw = W - bx - 14, by = GAUGE_Y + 9, bh = 15;
-      ctx.fillStyle = '#10181e'; rr(bx, by, bw, bh, 7); ctx.fill();
-      if (frac > 0) {
-        var mgd = ctx.createLinearGradient(bx, by, bx, by + bh);
-        mgd.addColorStop(0, '#ffe066'); mgd.addColorStop(1, '#f0b429');
-        ctx.fillStyle = mgd; rr(bx, by, Math.max(12, bw * frac), bh, 7); ctx.fill();
-      }
-      ctx.font = '10px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ctx.textAlign = 'left';  ctx.fillText(lo.toLocaleString() + ' G', bx, GAUGE_Y + 37);
-      ctx.textAlign = 'right'; ctx.fillText(hi.toLocaleString() + ' G', bx + bw, GAUGE_Y + 37);
-      ctx.textAlign = 'center'; ctx.fillStyle = '#ffe98a'; ctx.font = 'bold 11px sans-serif';
-      if (m < hi) ctx.fillText('右端まで あと ' + (hi - m).toLocaleString() + ' G', bx + bw / 2, GAUGE_Y + 37);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('経過時間', 12, GAUGE_Y + 17);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 27px sans-serif';
+      ctx.fillText(fmtMinSec(S.time), 12, GAUGE_Y + 44);
+      // 所持金は小さく数字だけ（ゲージなし）
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('所持金', W - 12, GAUGE_Y + 17);
+      ctx.fillStyle = '#ffd94d'; ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(S.money.toLocaleString() + ' G', W - 12, GAUGE_Y + 40);
+      ctx.textAlign = 'left';
     }
     function drawTriangle(x, y, r, ang, color) {
       ctx.fillStyle = color;
@@ -1319,22 +1309,31 @@
         rr(bp.bx, bp.by, bp.bw, bp.bh, 9); ctx.stroke();
         ctx.textAlign = 'center';
         // 1行目：対象名
-        ctx.fillStyle = '#4a3a00'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillStyle = '#4a3a00'; ctx.font = 'bold 13px sans-serif';
         ctx.fillText(bp.short, bp.bx + bp.bw / 2, bp.by + bp.bh * 0.26);
         // 2行目：現在Lv→次Lv（大きく）
-        ctx.font = 'bold 15px sans-serif'; ctx.fillStyle = '#0b6fa4';
+        ctx.font = 'bold 19px sans-serif'; ctx.fillStyle = '#0b6fa4';
         ctx.fillText(bp.maxed ? ('Lv' + bp.lvNow + ' MAX') : ('Lv' + bp.lvNow + ' → Lv' + (bp.lvNow + 1)), bp.bx + bp.bw / 2, bp.by + bp.bh * 0.55);
         // 3行目：価格だけ（足りない場合は不足分）
-        ctx.font = 'bold 11px sans-serif';
+        ctx.font = 'bold 13px sans-serif';
         if (bp.maxed) { ctx.fillStyle = '#5d6a75'; ctx.fillText('MAX', bp.bx + bp.bw / 2, bp.by + bp.bh * 0.82); }
         else if (canAfford) { ctx.fillStyle = '#1c6e1c'; ctx.fillText(bp.cost.toLocaleString() + ' G', bp.bx + bp.bw / 2, bp.by + bp.bh * 0.82); }
         else { ctx.fillStyle = '#b03030'; ctx.fillText('あと ' + (bp.cost - S.money).toLocaleString() + ' G', bp.bx + bp.bw / 2, bp.by + bp.bh * 0.82); }
-        // 滞在プログレス（そのスポットに立っている間だけ進む）
+        // 次のレベルアップまでのゲージ（パッド下部の細いバー）：所持金が次レベル価格にどれだけ近づいたかを表す。
+        // 満ちれば緑（＝買える）、MAXなら満タンのまま
+        var gx = bp.bx + 8, gw = bp.bw - 16, gy = bp.by + bp.bh - 13, gh = 6;
+        ctx.fillStyle = 'rgba(28,43,54,.55)'; rr(gx, gy, gw, gh, 3); ctx.fill();
+        var gfrac = bp.maxed ? 1 : (bp.cost ? Math.min(1, S.money / bp.cost) : 0);
+        if (gfrac > 0) {
+          ctx.fillStyle = bp.maxed ? '#8a97a3' : (canAfford ? '#2e9e4f' : '#e8873a');
+          rr(gx, gy, Math.max(6, gw * gfrac), gh, 3); ctx.fill();
+        }
+        // 滞在プログレス（そのスポットに立っている間だけ進む。上のゲージと重ならないよう上端に出す）
         if (onSpot && !bp.maxed && S.player.padT > 0) {
           ctx.fillStyle = 'rgba(11,111,164,.3)';
-          ctx.fillRect(bp.bx + 5, bp.by + bp.bh - 8, bp.bw - 10, 4);
+          ctx.fillRect(bp.bx + 5, bp.by + 5, bp.bw - 10, 4);
           ctx.fillStyle = '#0b6fa4';
-          ctx.fillRect(bp.bx + 5, bp.by + bp.bh - 8, (bp.bw - 10) * Math.min(1, S.player.padT / PAD_HOLD_TIME), 4);
+          ctx.fillRect(bp.bx + 5, bp.by + 5, (bp.bw - 10) * Math.min(1, S.player.padT / PAD_HOLD_TIME), 4);
         }
       }
     }
@@ -1354,8 +1353,8 @@
       ctx.beginPath(); ctx.arc(kx, ky, JOY.knobR, 0, 6.29);
       ctx.fillStyle = joy.active ? 'rgba(255,150,60,.94)' : 'rgba(255,255,255,.88)'; ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(18,32,44,.55)'; ctx.stroke();
-      ctx.fillStyle = 'rgba(18,32,44,.78)'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('移動', kx, ky + 4.5);
+      ctx.fillStyle = 'rgba(18,32,44,.78)'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('移動', kx, ky + 5.5);
       ctx.restore();
     }
     // ダブルタップ自動移動の目的地マーカー：移動中だけ、小さなリング＋十字を脈動させて表示する
@@ -1394,57 +1393,44 @@
         }
       }
       ctx.lineCap = 'butt';
-      // 砂浜（海の下の横帯：グラデーション＋砂粒）
-      var sandG = ctx.createLinearGradient(0, SEA_H, 0, SEA_H + 28);
+      // 砂浜（海の下の横帯：投擲エリアの全面が砂浜になるよう、帯は投擲エリアの下端まで広げる。グラデーション＋砂粒）
+      var sandG = ctx.createLinearGradient(0, SEA_H, 0, ZONE.y2);
       sandG.addColorStop(0, '#efe0b4'); sandG.addColorStop(1, '#e0cb93');
-      ctx.fillStyle = sandG; ctx.fillRect(0, SEA_H, W, 28);
+      ctx.fillStyle = sandG; ctx.fillRect(0, SEA_H, W, ZONE.y2 - SEA_H);
       ctx.fillStyle = 'rgba(160,130,70,.35)';
-      for (var sd = 0; sd < 46; sd++) ctx.fillRect(hash2(sd, 3) * (W - 4) + 2, SEA_H + 3 + hash2(sd, 7) * 22, 2, 2);
+      for (var sd = 0; sd < 90; sd++) ctx.fillRect(hash2(sd, 3) * (W - 4) + 2, SEA_H + 4 + hash2(sd, 7) * (ZONE.y2 - SEA_H - 8), 2.5, 2.5);
       // 汀の泡ライン（波に合わせて揺れる・横向き）
       ctx.fillStyle = 'rgba(255,255,255,.55)';
-      for (var fm = 0; fm < W; fm += 26) ctx.fillRect(fm, SEA_H - 3 + Math.sin(S.time * 1.3 + fm * 0.11) * 2, 12, 3);
+      for (var fm = 0; fm < W; fm += 32) ctx.fillRect(fm, SEA_H - 4 + Math.sin(S.time * 1.3 + fm * 0.11) * 2, 15, 4);
       // 草地（砂浜の下〜プレイエリア下端：グラデーション＋草の穂）
-      var grG = ctx.createLinearGradient(0, SEA_H + 28, 0, PLAY_H);
+      var grG = ctx.createLinearGradient(0, ZONE.y2, 0, PLAY_H);
       grG.addColorStop(0, '#d9edca'); grG.addColorStop(1, '#bad7a6');
-      ctx.fillStyle = grG; ctx.fillRect(0, SEA_H + 28, W, PLAY_H - SEA_H - 28);
+      ctx.fillStyle = grG; ctx.fillRect(0, ZONE.y2, W, PLAY_H - ZONE.y2);
       ctx.strokeStyle = 'rgba(90,140,70,.30)'; ctx.lineWidth = 1.4;
       for (var gd = 0; gd < 130; gd++) {
-        var gdx = 6 + hash2(gd, 11) * (W - 12), gdy = SEA_H + 34 + hash2(gd, 17) * (PLAY_H - SEA_H - 42);
+        var gdx = 6 + hash2(gd, 11) * (W - 12), gdy = ZONE.y2 + 3 + hash2(gd, 17) * (PLAY_H - ZONE.y2 - 10);
         ctx.beginPath(); ctx.moveTo(gdx, gdy); ctx.lineTo(gdx + 1.5, gdy - 4); ctx.stroke();
       }
       ctx.fillStyle = '#8a6f4d'; ctx.fillRect(0, PLAY_H, W, 4);
 
-      // 所持金ゲージ帯（プレイエリアとパッドエリアの間）
-      drawMoneyGauge();
+      // 最上段の経過時間帯
+      drawTopBar();
 
-      // 投擲エリア（海岸の横帯。ラベルは帯の中央に薄く出し、ロボット列の後ろに敷く）
-      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(ZONE.x1, ZONE.y1, ZONE.x2 - ZONE.x1, ZONE.y2 - ZONE.y1);
-      ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
+      // 投擲エリア（海岸の横帯・全面が砂浜。ラベルは帯の中央に薄く出し、ロボット列の後ろに敷く）
+      ctx.fillStyle = 'rgba(255,250,225,.16)'; ctx.fillRect(ZONE.x1, ZONE.y1, ZONE.x2 - ZONE.x1, ZONE.y2 - ZONE.y1);
+      ctx.strokeStyle = 'rgba(146,110,44,.95)'; ctx.lineWidth = 2; ctx.setLineDash([7, 5]);
       ctx.strokeRect(ZONE.x1, ZONE.y1, ZONE.x2 - ZONE.x1, ZONE.y2 - ZONE.y1);
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(107,83,32,.5)'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('投擲エリア', W / 2, (ZONE.y1 + ZONE.y2) / 2 + 6);
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('海', 10, SEA_TOP + 22);
+      ctx.fillStyle = 'rgba(107,83,32,.5)'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('投擲エリア', W / 2, (ZONE.y1 + ZONE.y2) / 2 + 7);
 
-      // 魚（影＋魚体。名前は白ピルの上に載せて読みやすく）
+      // 魚（影＋魚体のみ。サイズ名や必要パワーなどの文字は魚には付けない）
       for (i = 0; i < S.fishes.length; i++) {
         var f = S.fishes[i], sz = SIZES[f.si];
         var ang = Math.atan2(f.vy, f.vx);
         ctx.fillStyle = 'rgba(10,50,90,.18)';
         ctx.beginPath(); ctx.ellipse(f.x + 3, f.y + 6, sz.r * 1.05, sz.r * 0.45, 0, 0, 6.29); ctx.fill();
         drawFishShape(f.x, f.y, sz.r, ang, sz.color);
-        ctx.font = 'bold ' + Math.max(9, sz.r - 2) + 'px sans-serif'; ctx.textAlign = 'center';
-        var nmw = ctx.measureText(sz.name).width + 9;
-        ctx.fillStyle = 'rgba(255,255,255,.78)';
-        rr(f.x - nmw / 2, f.y + sz.r + 3, nmw, 12, 6); ctx.fill();
-        ctx.fillStyle = '#14405e';
-        ctx.fillText(sz.name, f.x, f.y + sz.r + 12.5);
-        // 今の銛パワーでは捕れない魚には、必要パワーを小さく表示しておく（当たっても「パワー不足」で捕れない）
-        if (f.si > maxSizeIdx()) {
-          ctx.fillStyle = '#b03030'; ctx.font = 'bold 9px sans-serif';
-          ctx.fillText('要パワーLv' + f.si, f.x, f.y - sz.r - 5);
-        }
       }
 
       // 銛（本体＋残像トレイル＋矢じり＋ロープ。発射間隔が短くなっても見た目は変わらない。
@@ -1498,98 +1484,135 @@
       }
       ctx.globalAlpha = 1;
 
+      // 搬入エリア（加工機3台分・横長の共有1枚。加工機1台の時点からこの幅で描く）
+      var inShared = procInRect(PROC_SLOTS[0]);
+      ctx.fillStyle = 'rgba(46,160,90,.18)'; ctx.fillRect(inShared.x, inShared.y, inShared.w, inShared.h);
+      ctx.strokeStyle = '#2e8f57'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
+      ctx.strokeRect(inShared.x, inShared.y, inShared.w, inShared.h); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(inShared.x + inShared.w / 2 - 65, inShared.y + 14, 130, 26, 7); ctx.fill();
+      ctx.fillStyle = '#17603a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('搬入エリア', inShared.x + inShared.w / 2, inShared.y + 32);
       // 加工ライン：ユニットは「搬入（上）→加工機（中央）→搬出（下）」の縦の流れで、横に3つ並ぶ
       for (i = 0; i < S.procs.length; i++) {
         var m = S.procs[i];
-        var inR = procInRect(m), outR = procOutRect(m);
-        // 搬入エリア（加工機の上・緑の点線）
-        ctx.fillStyle = 'rgba(46,160,90,.18)'; ctx.fillRect(inR.x, inR.y, inR.w, inR.h);
-        ctx.strokeStyle = '#2e8f57'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
-        ctx.strokeRect(inR.x, inR.y, inR.w, inR.h); ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(inR.x + 4, inR.y + 4, inR.w - 8, 36, 6); ctx.fill();
-        ctx.fillStyle = '#17603a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('搬入エリア', inR.x + inR.w / 2, inR.y + 19);
-        ctx.font = '10px sans-serif';
-        ctx.fillText('魚→0', inR.x + inR.w / 2, inR.y + 34);
+        var outR = procOutRect(m);
         // 搬出エリア（加工機の下・橙の点線）＋商品の山積み表示。ラベルはエリア内の上部、個数はエリアの下に書く
         ctx.fillStyle = 'rgba(230,140,40,.22)'; ctx.fillRect(outR.x, outR.y, outR.w, outR.h);
-        ctx.strokeStyle = '#c96f2e'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#c96f2e'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
         ctx.strokeRect(outR.x, outR.y, outR.w, outR.h); ctx.setLineDash([]);
-        ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('搬出エリア', outR.x + outR.w / 2, outR.y + 11);
+        ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('搬出エリア', outR.x + outR.w / 2, outR.y + 14);
         if (m.out > 0) {
           // 山積みの商品（切り身パックを3列に段々と描く）
           var pileN = Math.min(m.out, 9);
           for (var pk = 0; pk < pileN; pk++) {
             var col = pk % 3, row = Math.floor(pk / 3);
-            var px2 = outR.x + 9 + col * 17, py2 = outR.y + outR.h - 10 - row * 8;
+            var px2 = outR.x + 31 + col * 21, py2 = outR.y + outR.h - 13 - row * 10;
             ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c33'; ctx.lineWidth = 1;
-            ctx.fillRect(px2, py2, 12, 8); ctx.strokeRect(px2, py2, 12, 8);
+            ctx.fillRect(px2, py2, 15, 10); ctx.strokeRect(px2, py2, 15, 10);
           }
-          ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 11px sans-serif';
-          ctx.fillText('切×' + m.out, outR.x + outR.w / 2, outR.y + outR.h + 14);
+          ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 13px sans-serif';
+          ctx.fillText('切×' + m.out, outR.x + outR.w / 2, outR.y + outR.h + 18);
         }
         // 機械本体：影・金属グラデーション・ステータスランプ
         // （煙突の煙は、上の搬入エリアに掛かるため置かない）
         ctx.fillStyle = 'rgba(40,60,40,.18)';
-        ctx.beginPath(); ctx.ellipse(m.x, m.y + 36, 52, 6, 0, 0, 6.29); ctx.fill();
-        var mg = ctx.createLinearGradient(m.x - 48, m.y - 35, m.x - 48, m.y + 35);
+        ctx.beginPath(); ctx.ellipse(m.x, m.y + 45, 65, 7.5, 0, 0, 6.29); ctx.fill();
+        // 加工中は本体が小刻みに振動する（振動の速さ・大きさも加工スピード倍率に連動し、速度Lvで目に見えて速くなる）
+        var mJobsPre = m.jobs || [];
+        var vibX = mJobsPre.length ? Math.sin(S.time * (9 + Math.sqrt(procSpeedFactor()) * 5)) * Math.min(1.7, 0.35 + procSpeedFactor() * 0.022) : 0;
+        ctx.save(); ctx.translate(vibX, 0);
+        var mg = ctx.createLinearGradient(m.x - 60, m.y - 44, m.x - 60, m.y + 44);
         mg.addColorStop(0, '#9aa7b1'); mg.addColorStop(0.35, '#7d8894'); mg.addColorStop(1, '#626e78');
-        ctx.fillStyle = mg; rr(m.x - 48, m.y - 35, 96, 70, 8); ctx.fill();
-        ctx.strokeStyle = 'rgba(30,40,50,.35)'; ctx.lineWidth = 1.5; rr(m.x - 48, m.y - 35, 96, 70, 8); ctx.stroke();
-        var hg = ctx.createLinearGradient(m.x - 48, m.y - 35, m.x - 48, m.y - 13);
+        ctx.fillStyle = mg; rr(m.x - 60, m.y - 44, 120, 88, 10); ctx.fill();
+        ctx.strokeStyle = 'rgba(30,40,50,.35)'; ctx.lineWidth = 1.8; rr(m.x - 60, m.y - 44, 120, 88, 10); ctx.stroke();
+        var hg = ctx.createLinearGradient(m.x - 60, m.y - 44, m.x - 60, m.y - 16);
         hg.addColorStop(0, '#59636c'); hg.addColorStop(1, '#39424a');
-        ctx.fillStyle = hg; rr(m.x - 48, m.y - 35, 96, 22, 8); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(m.x - 48, m.y - 14, 96, 2);
+        ctx.fillStyle = hg; rr(m.x - 60, m.y - 44, 120, 28, 10); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(m.x - 60, m.y - 17, 120, 2.5);
         // ステータスランプ（加工中＝緑に点灯）
         var mJobs = m.jobs || [];
         ctx.fillStyle = mJobs.length ? '#57e389' : '#aeb8bf';
-        ctx.beginPath(); ctx.arc(m.x - 38, m.y - 24, 4.5, 0, 6.29); ctx.fill();
-        if (mJobs.length) { ctx.strokeStyle = 'rgba(87,227,137,.45)'; ctx.lineWidth = 3; ctx.stroke(); }
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('加工機' + (i + 1), m.x + 5, m.y - 19);
-        ctx.font = '11px sans-serif';
-        ctx.fillText('加工待ち ' + m.queue.length + ' 匹' + (procParallel() > 1 ? '・同時×' + procParallel() : ''), m.x, m.y + 8);
-        ctx.fillText('＝ あと切×' + queueValue(m) + ' 個分', m.x, m.y + 24);
-        // 加工待ちの量を目で見せる「待ちタンク」：搬入エリアのさらに上に置く。魚アイコンが並び、バーが伸び、数字でも出る
-        // 縦の帯は ラベル（中心−126）／バー（中心−122〜−108）で、搬入エリア（中心−100〜−56）とは重ならない
+        ctx.beginPath(); ctx.arc(m.x - 47, m.y - 30, 5.6, 0, 6.29); ctx.fill();
+        if (mJobs.length) { ctx.strokeStyle = 'rgba(87,227,137,.45)'; ctx.lineWidth = 3.5; ctx.stroke(); }
+        // 本体内部は文字を置かず、処理エフェクトの窓にする：回転ブレード＋泡＋加工中の魚の振動で処理中を表す。
+        // 回転・泡・振動の速さはすべて加工スピード倍率に連動し、速度Lvが上がるほど目に見えて速くなる
+        var spdF = procSpeedFactor();
+        var spdR = Math.sqrt(spdF);
+        var winX = m.x - 47, winY = m.y - 6, winW = 94, winH = 34;
+        ctx.fillStyle = '#232e36'; rr(winX, winY, winW, winH, 6); ctx.fill();
+        ctx.save();
+        rr(winX, winY, winW, winH, 6); ctx.clip();
+        // 泡（下から上へ流れる。速さはスピード倍率連動）
+        ctx.fillStyle = 'rgba(160,220,255,.5)';
+        for (var bb = 0; bb < 7; bb++) {
+          var bubX = winX + 8 + hash2(bb, 31) * (winW - 16);
+          var bubY = winY + winH - ((S.time * (12 + spdR * 6) + bb * 9) % winH);
+          ctx.beginPath(); ctx.arc(bubX, bubY, 1.6 + hash2(bb, 47) * 1.8, 0, 6.29); ctx.fill();
+        }
+        // 加工中の魚（窓の中で小刻みに振動する。振動の速さもスピード倍率連動）
+        for (var jj = 0; jj < mJobs.length; jj++) {
+          var jfx = m.x - 37 + jj * 16 + Math.sin(S.time * (7 + spdR * 4) + jj * 1.9) * 2;
+          drawFishShape(jfx, winY + winH / 2 + 3, 7.5, -0.5 + Math.sin(S.time * (7 + spdR * 4) + jj) * 0.25, SIZES[mJobs[jj].si].color);
+        }
+        // 回転ブレード（窓の右端の丸鋸。回転速度がスピード倍率で上がる）
+        ctx.save(); ctx.translate(m.x + 36, winY + winH / 2); ctx.rotate(S.time * (2 + spdR * 2.4));
+        ctx.fillStyle = '#c8d2da';
+        for (var tt = 0; tt < 8; tt++) {
+          ctx.rotate(Math.PI / 4);
+          ctx.beginPath(); ctx.moveTo(7.5, -3); ctx.lineTo(12.5, 0); ctx.lineTo(7.5, 3); ctx.closePath(); ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, 6.29); ctx.fill();
+        ctx.fillStyle = '#5d6a75'; ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.29); ctx.fill();
+        ctx.restore();
+        // 加工中の火花（スピード倍率が高いほど頻繁に出る）
+        if (mJobs.length) {
+          ctx.strokeStyle = 'rgba(255,205,60,.9)'; ctx.lineWidth = 1.4;
+          for (var sk2 = 0; sk2 < 3; sk2++) {
+            if (hash2(Math.floor(S.time * (4 + spdF * 0.35)), sk2 * 7 + i * 13) > 0.45) continue;
+            var spkX = m.x + 20 + hash2(sk2, 53) * 22, spkY = winY + 6 + hash2(sk2, 71) * 10;
+            ctx.beginPath();
+            ctx.moveTo(spkX - 3.4, spkY); ctx.lineTo(spkX + 3.4, spkY);
+            ctx.moveTo(spkX, spkY - 3.4); ctx.lineTo(spkX, spkY + 3.4);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(20,30,38,.5)'; ctx.lineWidth = 1.4; rr(winX, winY, winW, winH, 6); ctx.stroke();
+        ctx.restore(); // 本体の振動 translate はここまで
+        // 加工待ちの量を目で見せるゲージ：搬入エリアの下・加工機の上に置く。文字ラベルは置かず、バーと魚アイコンだけで表す
+        // 縦の帯は バー（中心−70〜−53）で、搬入エリア（中心−140〜−85）と本体（中心−44〜）の間に収まる
         var qv = queueValue(m);
-        var tankX = m.x - 54; // バー幅108を本体の中央に合わせる（ユニットの横幅の中に収まる）
-        ctx.fillStyle = '#1c2b36'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('加工待ち 切×' + qv + ' 個分（' + (m.queue.length + mJobs.length) + '匹）', tankX + 54, m.y - 126);
-        ctx.fillStyle = '#22303a'; rr(tankX, m.y - 122, 108, 14, 4); ctx.fill();
+        var tankX = m.x - 67; // バー幅135を本体の中央に合わせる（ユニットの横幅の中に収まる）
+        ctx.fillStyle = '#22303a'; rr(tankX, m.y - 70, 135, 17, 5); ctx.fill();
         if (qv > 0) {
           ctx.fillStyle = qv >= 40 ? '#d64545' : (qv >= 20 ? '#e8873a' : '#57b06a');
-          rr(tankX, m.y - 122, Math.max(10, 108 * Math.min(1, qv / 60)), 14, 4); ctx.fill();
+          rr(tankX, m.y - 70, Math.max(12, 135 * Math.min(1, qv / 60)), 17, 5); ctx.fill();
         }
         for (var qk = 0; qk < Math.min(m.queue.length, 8); qk++) {
-          drawFishShape(tankX + 12 + qk * 12, m.y - 115, 5.5, 0, SIZES[m.queue[qk]].color);
-        }
-        if (m.queue.length > 8) {
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
-          ctx.fillText('+' + (m.queue.length - 8), tankX + 92, m.y - 112);
+          drawFishShape(tankX + 15 + qk * 15, m.y - 61, 7, 0, SIZES[m.queue[qk]].color);
         }
         if (mJobs.length) {
-          // 加工の進み具合は本体下部のバーで出す（先頭スロットの進捗。加工中の残り個数は上の「加工待ち 切×N 個分」に含まれている）
+          // 加工の進み具合は本体下部のバーでも出す（先頭スロットの進捗）
           var total = procTime(mJobs[0].si);
           var ratio = Math.max(0, 1 - mJobs[0].timer / total);
-          ctx.fillStyle = '#39434b'; rr(m.x - 38, m.y + 28, 76, 6, 3); ctx.fill();
-          if (ratio > 0) { ctx.fillStyle = '#ffd94d'; rr(m.x - 38, m.y + 28, Math.max(6, 76 * ratio), 6, 3); ctx.fill(); }
+          ctx.fillStyle = '#39434b'; rr(m.x - 47, m.y + 35, 94, 7, 3.5); ctx.fill();
+          if (ratio > 0) { ctx.fillStyle = '#ffd94d'; rr(m.x - 47, m.y + 35, Math.max(7, 94 * ratio), 7, 3.5); ctx.fill(); }
         }
         if (procBoost(m)) {
           // 「加工×1.5」表示は本体の右横の小ピルに出す（搬入・搬出エリアにも隣のユニットにも掛からない位置）
-          ctx.fillStyle = 'rgba(255,240,220,.95)'; rr(m.x + 52, m.y - 8, 58, 15, 7); ctx.fill();
-          ctx.strokeStyle = 'rgba(179,84,30,.65)'; ctx.lineWidth = 1; rr(m.x + 52, m.y - 8, 58, 15, 7); ctx.stroke();
-          ctx.fillStyle = '#b3541e'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('加工×1.5', m.x + 81, m.y + 3);
+          ctx.fillStyle = 'rgba(255,240,220,.95)'; rr(m.x + 40, m.y - 10, 64, 19, 9); ctx.fill();
+          ctx.strokeStyle = 'rgba(179,84,30,.65)'; ctx.lineWidth = 1; rr(m.x + 40, m.y - 10, 64, 19, 9); ctx.stroke();
+          ctx.fillStyle = '#b3541e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('加工×1.5', m.x + 72, m.y + 4);
         }
       }
       // 未増設スロット
-      ctx.fillStyle = 'rgba(90,110,90,.35)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(90,110,90,.35)'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
       for (i = S.procCount; i < 3; i++) {
-        ctx.strokeStyle = 'rgba(90,110,90,.5)'; ctx.setLineDash([5, 5]);
-        ctx.strokeRect(PROC_SLOTS[i].x - 48, PROC_SLOTS[i].y - 35, 96, 70); ctx.setLineDash([]);
-        ctx.fillText('加工機' + (i + 1) + '（未増設）', PROC_SLOTS[i].x, PROC_SLOTS[i].y + 4);
+        ctx.strokeStyle = 'rgba(90,110,90,.5)'; ctx.setLineDash([6, 6]);
+        ctx.strokeRect(PROC_SLOTS[i].x - 60, PROC_SLOTS[i].y - 44, 120, 88); ctx.setLineDash([]);
+        ctx.fillText('加工機' + (i + 1) + '（未増設）', PROC_SLOTS[i].x, PROC_SLOTS[i].y + 5);
       }
 
       // 販売所とお客
@@ -1598,63 +1621,52 @@
         // 販売所の搬入エリア（建物の上の横長の帯）：プレイヤーも搬出AIもここに入って納品する
         var sInR = shopInRect(sh);
         ctx.fillStyle = 'rgba(46,160,90,.20)'; ctx.fillRect(sInR.x, sInR.y, sInR.w, sInR.h);
-        ctx.strokeStyle = '#2e8f57'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#2e8f57'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
         ctx.strokeRect(sInR.x, sInR.y, sInR.w, sInR.h); ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(sInR.x + 4, sInR.y + 4, sInR.w - 8, 36, 6); ctx.fill();
-        ctx.fillStyle = '#17603a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('販売所 搬入エリア', sInR.x + sInR.w / 2, sInR.y + 19);
-        ctx.font = '10px sans-serif';
-        ctx.fillText('切→納品', sInR.x + sInR.w / 2, sInR.y + 34);
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; rr(sInR.x + sInR.w / 2 - 95, sInR.y + 14, 190, 26, 7); ctx.fill();
+        ctx.fillStyle = '#17603a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('販売所 搬入エリア', sInR.x + sInR.w / 2, sInR.y + 32);
         // 建物：影・壁のグラデーション・赤白の縞ひさし・カウンター
         ctx.fillStyle = 'rgba(40,60,40,.18)';
-        ctx.beginPath(); ctx.ellipse(sh.x, sh.y + 40, 56, 8, 0, 0, 6.29); ctx.fill();
-        var sg = ctx.createLinearGradient(sh.x - 52, sh.y - 35, sh.x - 52, sh.y + 35);
+        ctx.beginPath(); ctx.ellipse(sh.x, sh.y + 50, 70, 10, 0, 0, 6.29); ctx.fill();
+        var sg = ctx.createLinearGradient(sh.x - 65, sh.y - 44, sh.x - 65, sh.y + 44);
         sg.addColorStop(0, '#fdf6e9'); sg.addColorStop(1, '#efdcba');
-        ctx.fillStyle = sg; rr(sh.x - 52, sh.y - 35, 104, 70, 8); ctx.fill();
-        ctx.strokeStyle = 'rgba(120,70,20,.4)'; ctx.lineWidth = 1.5; rr(sh.x - 52, sh.y - 35, 104, 70, 8); ctx.stroke();
+        ctx.fillStyle = sg; rr(sh.x - 65, sh.y - 44, 130, 88, 10); ctx.fill();
+        ctx.strokeStyle = 'rgba(120,70,20,.4)'; ctx.lineWidth = 1.8; rr(sh.x - 65, sh.y - 44, 130, 88, 10); ctx.stroke();
         // ひさし（赤白の縞＋波形の縁）
         ctx.save();
-        rr(sh.x - 52, sh.y - 35, 104, 22, 8); ctx.clip();
-        for (var aw = 0; aw < 8; aw++) { ctx.fillStyle = aw % 2 ? '#fdfdf8' : '#e2574c'; ctx.fillRect(sh.x - 52 + aw * 13, sh.y - 35, 13, 22); }
+        rr(sh.x - 65, sh.y - 44, 130, 28, 10); ctx.clip();
+        for (var aw = 0; aw < 8; aw++) { ctx.fillStyle = aw % 2 ? '#fdfdf8' : '#e2574c'; ctx.fillRect(sh.x - 65 + aw * 16.25, sh.y - 44, 16.25, 28); }
         ctx.restore();
         ctx.fillStyle = '#e2574c';
-        for (var aw2 = 0; aw2 < 8; aw2++) { ctx.beginPath(); ctx.arc(sh.x - 45.5 + aw2 * 13, sh.y - 13, 6.5, 0, Math.PI); ctx.fill(); }
-        // 看板と在庫表示
-        ctx.fillStyle = 'rgba(255,255,255,.92)'; rr(sh.x - 31, sh.y - 31, 62, 15, 7); ctx.fill();
-        ctx.fillStyle = '#8f4c1a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('販売所' + (i + 1), sh.x, sh.y - 19);
-        ctx.fillStyle = '#5d3a12'; ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('在庫 切×' + sh.stock, sh.x, sh.y + 13);
+        for (var aw2 = 0; aw2 < 8; aw2++) { ctx.beginPath(); ctx.arc(sh.x - 57 + aw2 * 16.25, sh.y - 16, 8, 0, Math.PI); ctx.fill(); }
+        // 建物名や在庫数の文字は置かない（在庫は左横の山と下のゲージで目に見える）
         // カウンター
-        ctx.fillStyle = '#b07a3f'; rr(sh.x - 52, sh.y + 22, 104, 13, 6); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(sh.x - 52, sh.y + 22, 104, 3);
+        ctx.fillStyle = '#b07a3f'; rr(sh.x - 65, sh.y + 27, 130, 16, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(sh.x - 65, sh.y + 27, 130, 4);
         // 在庫ゲージ（建物の下：30個で満タン表示）
-        ctx.fillStyle = '#39434b'; ctx.fillRect(sh.x - 52, sh.y + 40, 104, 6);
-        ctx.fillStyle = '#2e8f57'; ctx.fillRect(sh.x - 52, sh.y + 40, 104 * Math.min(1, sh.stock / 30), 6);
+        ctx.fillStyle = '#39434b'; ctx.fillRect(sh.x - 65, sh.y + 50, 130, 7.5);
+        ctx.fillStyle = '#2e8f57'; ctx.fillRect(sh.x - 65, sh.y + 50, 130 * Math.min(1, sh.stock / 30), 7.5);
         // 在庫の山：建物の左横に商品パックを積み上げて量を目で見せる（最大24個まで描画。
         // 上は搬入エリア、右はお客の列があるため、空いている左横に置く）
         var shown = Math.min(sh.stock, 24);
         for (var pk2 = 0; pk2 < shown; pk2++) {
           var scol = pk2 % 6, srow = Math.floor(pk2 / 6);
-          var spx = sh.x - 150 + scol * 15, spy = sh.y + 10 - srow * 9;
+          var spx = sh.x - 187 + scol * 19, spy = sh.y + 12 - srow * 11;
           ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c33'; ctx.lineWidth = 1;
-          ctx.fillRect(spx, spy, 12, 8); ctx.strokeRect(spx, spy, 12, 8);
-        }
-        if (sh.stock > 0) {
-          ctx.fillStyle = 'rgba(30,60,30,.85)'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('在庫の山 切×' + sh.stock, sh.x - 102, sh.y - 24);
+          ctx.fillRect(spx, spy, 15, 10); ctx.strokeRect(spx, spy, 15, 10);
         }
         for (var j = 0; j < sh.customers.length; j++) {
           var c = sh.customers[j];
           var shirtCols = ['#e8873a', '#4a90d9', '#7bc47f', '#d96a8a', '#9a7bd0'];
           ctx.fillStyle = 'rgba(40,60,40,.20)';
-          ctx.beginPath(); ctx.ellipse(c.x, c.y + 11, 12, 4.5, 0, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(c.x, c.y + 14, 15, 5.5, 0, 0, 6.29); ctx.fill();
           ctx.fillStyle = shirtCols[(j + i) % shirtCols.length];
-          ctx.beginPath(); ctx.arc(c.x, c.y + 3, 11, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(c.x, c.y + 4, 14, 0, 6.29); ctx.fill();
           ctx.fillStyle = '#f2c79b';
-          ctx.beginPath(); ctx.arc(c.x, c.y - 6, 7, 0, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(c.x, c.y - 7.5, 8.75, 0, 6.29); ctx.fill();
           ctx.fillStyle = '#4a3220';
-          ctx.beginPath(); ctx.arc(c.x, c.y - 8, 7, Math.PI, 6.29); ctx.fill();
+          ctx.beginPath(); ctx.arc(c.x, c.y - 10, 8.75, Math.PI, 6.29); ctx.fill();
         }
       }
       // 販売所は1カ所固定のため、未増設スロットの表示はなし
@@ -1662,54 +1674,54 @@
       // 購入スポット（プレイエリア内）：加工機・販売所など描画物の後に描き、常時見えるようにする
       drawBuySpots();
 
-      // ロボット（本体28×26。列の間隔52に対して幅28でも隣との隙間は24残る）
+      // ロボット（本体35×33。列の間隔61に対して幅35でも隣との隙間は26残る）
       for (i = 0; i < S.robots.length; i++) {
         var r = S.robots[i];
         ctx.fillStyle = 'rgba(40,60,40,.20)';
-        ctx.beginPath(); ctx.ellipse(r.x, r.y + 15, 18, 5, 0, 0, 6.29); ctx.fill();
-        ctx.fillStyle = '#3c454e'; rr(r.x - 15, r.y + 9, 30, 7, 3); ctx.fill();
-        var rg2 = ctx.createLinearGradient(r.x - 14, r.y - 14, r.x - 14, r.y + 12);
+        ctx.beginPath(); ctx.ellipse(r.x, r.y + 19, 22, 6, 0, 0, 6.29); ctx.fill();
+        ctx.fillStyle = '#3c454e'; rr(r.x - 19, r.y + 11, 38, 9, 4); ctx.fill();
+        var rg2 = ctx.createLinearGradient(r.x - 17.5, r.y - 17.5, r.x - 17.5, r.y + 15);
         rg2.addColorStop(0, '#8b98a3'); rg2.addColorStop(1, '#5d6a75');
-        ctx.fillStyle = rg2; rr(r.x - 14, r.y - 14, 28, 26, 6); ctx.fill();
-        ctx.strokeStyle = 'rgba(30,40,50,.35)'; ctx.lineWidth = 1.4; rr(r.x - 14, r.y - 14, 28, 26, 6); ctx.stroke();
+        ctx.fillStyle = rg2; rr(r.x - 17.5, r.y - 17.5, 35, 32.5, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(30,40,50,.35)'; ctx.lineWidth = 1.7; rr(r.x - 17.5, r.y - 17.5, 35, 32.5, 7); ctx.stroke();
         // アンテナ（先端が点滅）
-        ctx.strokeStyle = '#3c454e'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.moveTo(r.x, r.y - 14); ctx.lineTo(r.x, r.y - 21); ctx.stroke();
+        ctx.strokeStyle = '#3c454e'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(r.x, r.y - 17.5); ctx.lineTo(r.x, r.y - 26); ctx.stroke();
         ctx.fillStyle = Math.sin(S.time * 4 + r.idx * 2) > 0 ? '#ff5a4d' : '#c0857d';
-        ctx.beginPath(); ctx.arc(r.x, r.y - 23, 3.2, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(r.x, r.y - 29, 4, 0, 6.29); ctx.fill();
         // 顔スクリーンと目
-        ctx.fillStyle = '#20303c'; rr(r.x - 9.5, r.y - 9, 19, 13, 4); ctx.fill();
+        ctx.fillStyle = '#20303c'; rr(r.x - 12, r.y - 11, 24, 16, 5); ctx.fill();
         ctx.fillStyle = '#7be4ff';
-        ctx.beginPath(); ctx.arc(r.x - 4.5, r.y - 2.5, 2.3, 0, 6.29); ctx.fill();
-        ctx.beginPath(); ctx.arc(r.x + 4.5, r.y - 2.5, 2.3, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(r.x - 5.5, r.y - 3, 2.9, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(r.x + 5.5, r.y - 3, 2.9, 0, 6.29); ctx.fill();
         // 所持ゲージ（10台並んでも重ならないよう短く）：「×N/上限」＋細いバーだけ。満タンは緑
-        ctx.fillStyle = '#1c2b36'; ctx.font = 'bold 9px sans-serif';
-        ctx.fillText('×' + robotLoad(r) + '/' + robotCarry(), r.x, r.y - 22);
-        ctx.fillStyle = '#39434b'; ctx.fillRect(r.x - 16, r.y - 19, 32, 4);
+        ctx.fillStyle = '#1c2b36'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('×' + robotLoad(r) + '/' + robotCarry(), r.x, r.y - 34);
+        ctx.fillStyle = '#39434b'; ctx.fillRect(r.x - 20, r.y - 31, 40, 5);
         ctx.fillStyle = robotLoad(r) >= robotCarry() ? '#2e8f57' : '#ffd94d';
-        ctx.fillRect(r.x - 16, r.y - 19, 32 * Math.min(1, robotLoad(r) / robotCarry()), 4);
-        if (r.state === 'toProc') { ctx.fillStyle = '#17603a'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('搬入中', r.x, r.y + 27); }
+        ctx.fillRect(r.x - 20, r.y - 31, 40 * Math.min(1, robotLoad(r) / robotCarry()), 5);
+        if (r.state === 'toProc') { ctx.fillStyle = '#17603a'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('搬入中', r.x, r.y + 34); }
       }
 
-      // 搬出AI（緑の■：搬出エリアの商品を販売所へ運ぶ。一回り大きく：本体24×22→30×28）
+      // 搬出AI（緑の■：搬出エリアの商品を販売所へ運ぶ。本体38×35＝従来の1.25倍）
       for (i = 0; i < S.exporters.length; i++) {
         var ex = S.exporters[i];
         ctx.fillStyle = 'rgba(40,60,40,.20)';
-        ctx.beginPath(); ctx.ellipse(ex.x, ex.y + 16, 19, 6, 0, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(ex.x, ex.y + 20, 24, 7.5, 0, 0, 6.29); ctx.fill();
         ctx.fillStyle = '#274d33';
-        ctx.beginPath(); ctx.arc(ex.x - 10, ex.y + 14, 5, 0, 6.29); ctx.fill();
-        ctx.beginPath(); ctx.arc(ex.x + 10, ex.y + 14, 5, 0, 6.29); ctx.fill();
-        var eg = ctx.createLinearGradient(ex.x - 15, ex.y - 15, ex.x - 15, ex.y + 13);
+        ctx.beginPath(); ctx.arc(ex.x - 12.5, ex.y + 17.5, 6.25, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex.x + 12.5, ex.y + 17.5, 6.25, 0, 6.29); ctx.fill();
+        var eg = ctx.createLinearGradient(ex.x - 19, ex.y - 19, ex.x - 19, ex.y + 16);
         eg.addColorStop(0, '#43b06b'); eg.addColorStop(1, '#2e8f57');
-        ctx.fillStyle = eg; rr(ex.x - 15, ex.y - 15, 30, 28, 6); ctx.fill();
-        ctx.strokeStyle = 'rgba(20,60,35,.4)'; ctx.lineWidth = 1.4; rr(ex.x - 15, ex.y - 15, 30, 28, 6); ctx.stroke();
-        ctx.fillStyle = '#ffd94d'; ctx.fillRect(ex.x - 4, ex.y - 21, 8, 6);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('搬', ex.x, ex.y + 4);
+        ctx.fillStyle = eg; rr(ex.x - 19, ex.y - 19, 38, 35, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(20,60,35,.4)'; ctx.lineWidth = 1.7; rr(ex.x - 19, ex.y - 19, 38, 35, 7); ctx.stroke();
+        ctx.fillStyle = '#ffd94d'; ctx.fillRect(ex.x - 5, ex.y - 26, 10, 7.5);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('搬', ex.x, ex.y + 5);
         // 台数が多いと待機列でラベル同士が重なるため、文字ラベルは運んでいる間だけ出す
         if (ex.cuts > 0) {
-          ctx.fillStyle = '#17603a'; ctx.font = 'bold 10px sans-serif';
-          ctx.fillText('搬出AI 切×' + ex.cuts + '/' + exportCarry(), ex.x, ex.y - 30);
+          ctx.fillStyle = '#17603a'; ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('搬出AI 切×' + ex.cuts + '/' + exportCarry(), ex.x, ex.y - 38);
         }
         if (ex.cuts > 0) {
           // 運んでいる量が目で分かるよう、個数分のパックを背中に積む（最大15個まで描画）
@@ -1717,8 +1729,8 @@
           for (var epk = 0; epk < exShown; epk++) {
             var ecol = epk % 5, erow = Math.floor(epk / 5);
             ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c33'; ctx.lineWidth = 1;
-            ctx.fillRect(ex.x - 32 + ecol * 13, ex.y - 54 - erow * 10, 12, 9);
-            ctx.strokeRect(ex.x - 32 + ecol * 13, ex.y - 54 - erow * 10, 12, 9);
+            ctx.fillRect(ex.x - 40 + ecol * 16, ex.y - 68 - erow * 14, 15, 11);
+            ctx.strokeRect(ex.x - 40 + ecol * 16, ex.y - 68 - erow * 14, 15, 11);
           }
         }
       }
@@ -1727,38 +1739,38 @@
       var pl = S.player;
       var plInZone = pl.x >= ZONE.x1 && pl.x <= ZONE.x2 && pl.y >= ZONE.y1 && pl.y <= ZONE.y2;
       if (plInZone && pl.cuts === 0 && pl.cool <= 0 && pl.fish.length < PLAYER_FISH_MAX) {
-        ctx.strokeStyle = 'rgba(255,217,77,.9)'; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.arc(pl.x, pl.y, 25 + Math.sin(S.time * 8) * 2.5, 0, 6.29); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,217,77,.9)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(pl.x, pl.y, 37 + Math.sin(S.time * 8) * 3.6, 0, 6.29); ctx.stroke();
       }
       if (pl.flash > 0) {
         ctx.fillStyle = 'rgba(255,240,170,' + (pl.flash / 0.12 * 0.55) + ')';
-        ctx.beginPath(); ctx.arc(pl.x, pl.y, 34, 0, 6.29); ctx.fill();
+        ctx.beginPath(); ctx.arc(pl.x, pl.y, 50, 0, 6.29); ctx.fill();
       }
       // 自キャラを見失わないための足元リング（常時表示・パルスするオレンジの楕円＋白の外枠）。
       // 本体より先に描いて、リングが足元に敷かれているように見せる
       var pulse = 0.5 + 0.5 * Math.sin(S.time * 5);
-      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 6.5;
-      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 15, 25 + pulse * 4, 10.5 + pulse * 2, 0, 0, 6.29); ctx.stroke();
-      ctx.strokeStyle = '#ff5722'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 15, 25 + pulse * 4, 10.5 + pulse * 2, 0, 0, 6.29); ctx.stroke();
-      // 本体：影→青い作業着→麦わら帽子→顔（一回り大きく：本体半径13→17）
-      var px0 = pl.x + pl.recoil * 2.5;
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 23, 37 + pulse * 6, 16 + pulse * 3, 0, 0, 6.29); ctx.stroke();
+      ctx.strokeStyle = '#ff5722'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 23, 37 + pulse * 6, 16 + pulse * 3, 0, 0, 6.29); ctx.stroke();
+      // 本体：影→青い作業着→麦わら帽子→顔（本体半径25＝従来21の1.2倍）
+      var px0 = pl.x + pl.recoil * 3;
       ctx.fillStyle = 'rgba(20,50,90,.25)';
-      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 15, 18, 6, 0, 0, 6.29); ctx.fill();
-      var pg = ctx.createRadialGradient(px0 - 5, pl.y - 6, 4, px0, pl.y, 20);
+      ctx.beginPath(); ctx.ellipse(pl.x, pl.y + 23, 26, 9, 0, 0, 6.29); ctx.fill();
+      var pg = ctx.createRadialGradient(px0 - 7, pl.y - 9, 6, px0, pl.y, 30);
       pg.addColorStop(0, '#4a97e8'); pg.addColorStop(1, '#1565d8');
       ctx.fillStyle = pg;
-      ctx.beginPath(); ctx.arc(px0, pl.y, 17, 0, 6.29); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px0, pl.y, 25, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 4.4; ctx.stroke();
       ctx.fillStyle = '#ecc964';
-      ctx.beginPath(); ctx.arc(px0, pl.y - 1, 12.5, 0, 6.29); ctx.fill();
-      ctx.strokeStyle = '#c9a23f'; ctx.lineWidth = 1.4; ctx.stroke();
-      ctx.fillStyle = '#c0392b'; ctx.fillRect(px0 - 12.5, pl.y - 3.2, 25, 4);
+      ctx.beginPath(); ctx.arc(px0, pl.y - 1, 18.6, 0, 6.29); ctx.fill();
+      ctx.strokeStyle = '#c9a23f'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#c0392b'; ctx.fillRect(px0 - 18.6, pl.y - 5, 37.2, 6);
       ctx.fillStyle = '#f2c79b';
-      ctx.beginPath(); ctx.arc(px0, pl.y - 1, 6.5, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(px0, pl.y - 1, 9.6, 0, 6.29); ctx.fill();
       // 所持表示：何を・どれだけ持っているかが一目で分かるように、色付きバッジ＋実物アイコンの山＋満タンゲージで出す
       //   魚を持っているとき＝青バッジ「魚」＋頭上に魚アイコンの山／加工品のとき＝橙バッジ「加工品」＋頭上にパックの山
-      ctx.font = 'bold 11px sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       if (pl.fish.length || pl.cuts) {
         var isFish = pl.fish.length > 0;
         var fishFull = pl.fish.length >= PLAYER_FISH_MAX;
@@ -1768,56 +1780,56 @@
         // 実物の山：魚は獲った魚そのもの、加工品はパックを個数分（どちらも最大20個まで描画）
         if (isFish) {
           for (i = 0; i < pl.fish.length && i < 20; i++) {
-            drawFishShape(pl.x - 34 + (i % 5) * 16, pl.y - 38 - Math.floor(i / 5) * 14, 8, -Math.PI / 2, SIZES[pl.fish[pl.fish.length - 1 - i]].color);
+            drawFishShape(pl.x - 42 + (i % 5) * 20, pl.y - 47 - Math.floor(i / 5) * 17, 10, -Math.PI / 2, SIZES[pl.fish[pl.fish.length - 1 - i]].color);
           }
         } else {
           for (i = 0; i < Math.min(pl.cuts, 20); i++) {
             var ccol = i % 5, crow = Math.floor(i / 5);
             ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c33'; ctx.lineWidth = 1;
-            ctx.fillRect(pl.x - 38 + ccol * 16, pl.y - 44 - crow * 11, 15, 10);
-            ctx.strokeRect(pl.x - 38 + ccol * 16, pl.y - 44 - crow * 11, 15, 10);
+            ctx.fillRect(pl.x - 47 + ccol * 20, pl.y - 55 - crow * 14, 19, 13);
+            ctx.strokeRect(pl.x - 47 + ccol * 20, pl.y - 55 - crow * 14, 19, 13);
           }
           if (pl.cuts > 20) {
-            ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
-            ctx.fillText('+' + (pl.cuts - 20), pl.x + 46, pl.y - 38);
+            ctx.fillStyle = '#7a3d00'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText('+' + (pl.cuts - 20), pl.x + 57, pl.y - 47);
           }
         }
         // バッジ（色で種類を区別）。所持数制限はないので上限ゲージは出さない
-        ctx.font = 'bold 12px sans-serif';
-        var bw2 = ctx.measureText(badgeTxt).width + 18;
-        var byy = pl.y - 96;
+        ctx.font = 'bold 15px sans-serif';
+        var bw2 = ctx.measureText(badgeTxt).width + 22;
+        var byy = pl.y - 120;
         ctx.fillStyle = isFish ? (fishFull ? '#c22e2e' : '#1565d8') : '#e8873a';
-        rr(pl.x - bw2 / 2, byy, bw2, 19, 9); ctx.fill();
+        rr(pl.x - bw2 / 2, byy, bw2, 24, 11); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
-        ctx.fillText(badgeTxt, pl.x, byy + 14);
-        ctx.fillStyle = '#1c2b36'; ctx.font = 'bold 9px sans-serif';
-        ctx.fillText(isFish ? (fishFull ? '満タン! これ以上捕れません。搬入エリアへ' : '魚は10匹まで持てます') : '加工品の搬出は20固定', pl.x, byy + 33);
+        ctx.fillText(badgeTxt, pl.x, byy + 17);
+        ctx.fillStyle = '#1c2b36'; ctx.font = 'bold 11px sans-serif';
+        ctx.fillText(isFish ? (fishFull ? '満タン! これ以上捕れません。搬入エリアへ' : '魚は10匹まで持てます') : '加工品の搬出は20固定', pl.x, byy + 42);
       }
       // 頭上のマーカー（常時表示・上下にゆれるオレンジの三角）：持っている物の山やバッジより上に逃がして出す
-      var markTop = (pl.fish.length || pl.cuts) ? pl.y - 122 : pl.y - 56;
-      var bob = Math.sin(S.time * 5) * 3;
+      var markTop = (pl.fish.length || pl.cuts) ? pl.y - 152 : pl.y - 70;
+      var bob = Math.sin(S.time * 5) * 4;
       ctx.beginPath();
-      ctx.moveTo(pl.x, markTop + 14 + bob);
-      ctx.lineTo(pl.x - 9.5, markTop + bob);
-      ctx.lineTo(pl.x + 9.5, markTop + bob);
+      ctx.moveTo(pl.x, markTop + 17 + bob);
+      ctx.lineTo(pl.x - 12, markTop + bob);
+      ctx.lineTo(pl.x + 12, markTop + bob);
       ctx.closePath();
       ctx.fillStyle = '#ff5722'; ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
       // 同時所持禁止の案内（該当エリアにいるときだけ表示）
-      ctx.font = 'bold 11px sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       if (pl.cuts > 0 && pl.x >= ZONE.x1 && pl.x <= ZONE.x2 && pl.y >= ZONE.y1 && pl.y <= ZONE.y2) {
         ctx.fillStyle = '#b03030';
-        ctx.fillText('商品を持っている間は魚は獲れません', pl.x, pl.y + 38);
+        ctx.fillText('商品を持っている間は魚は獲れません', pl.x, pl.y + 48);
       }
       if (pl.fish.length >= PLAYER_FISH_MAX && pl.x >= ZONE.x1 && pl.x <= ZONE.x2 && pl.y >= ZONE.y1 && pl.y <= ZONE.y2) {
         ctx.fillStyle = '#b03030';
-        ctx.fillText('満タン! 魚は' + PLAYER_FISH_MAX + '匹まで。これ以上は捕れません', pl.x, pl.y + 38);
+        ctx.fillText('満タン! 魚は' + PLAYER_FISH_MAX + '匹まで。これ以上は捕れません', pl.x, pl.y + 48);
       }
       if (pl.fish.length > 0) {
         for (i = 0; i < S.procs.length; i++) {
           if (S.procs[i].out > 0 && inRect(pl.x, pl.y, procOutRect(S.procs[i]))) {
             ctx.fillStyle = '#b03030';
-            ctx.fillText('魚を持っている間は商品は拾えません', pl.x, pl.y + 38);
+            ctx.fillText('魚を持っている間は商品は拾えません', pl.x, pl.y + 48);
           }
         }
       }
@@ -2110,7 +2122,7 @@
     }
 
     /* ================= 統計 ================= */
-    // 公開版では画面上部のHUDチップ列は廃止した（情報はキャンバス内の所持金ゲージ帯と右側の統計で出す）。
+    // 公開版では画面上部のHUDチップ列は廃止した（情報はキャンバス最上段の経過時間帯と右側の統計で出す）。
     // refreshHud は呼び出し箇所互換のための空関数として残す。
     function refreshHud() {}
     function perMinuteText() {
@@ -2129,7 +2141,7 @@
       // 1分当たりの稼ぎは60秒ごとの確定値だけを表示する（値は1分ごとの更新タイミングでのみ変わる）
       document.getElementById('stPerMin').textContent = perMinuteText();
       document.getElementById('stPerMinNext').textContent = Math.max(0, Math.ceil(60 - S.minuteTimer)) + '秒（' + S.minuteIndex + '分目を集計中）';
-      document.getElementById('stElapsed').textContent = fmtTime(S.time);
+      document.getElementById('stElapsed').textContent = fmtMinSec(S.time);
       var lvLeft2 = (UPG.power.costs.length - S.lv.power) + (UPG.rate.costs.length - S.lv.rate) + (10 - procStage()) + (10 - robotStage()) + (10 - exportStage());
       document.getElementById('stGoal').textContent = S.ended
         ? '到達！（' + fmtTime(S.endTime) + ' でエンディング）'
